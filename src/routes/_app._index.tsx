@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { getSafeReturnUrl } from '@/lib/utils';
 
 /**
  * Foundations home route overlay.
@@ -167,7 +168,7 @@ export async function loader(args: Route.LoaderArgs): Promise<HomePageData> {
             prefix: config.url.prefix,
             params: { siteId: siteRef, localeId: localeRef },
         });
-        throw redirect(`${prefixedPath}/`);
+        throw redirect(getSafeReturnUrl(`${prefixedPath}/`));
     }
 
     const currency = (args.context.get(siteContext) as SiteContext).currency;
