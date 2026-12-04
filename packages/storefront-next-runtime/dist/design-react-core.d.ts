@@ -1,6 +1,6 @@
+import "./types.js";
 import "./logger2.js";
-import { r as ShopperExperience } from "./types.js";
-import "./types2.js";
+import { r as ShopperExperience } from "./types3.js";
 import { i as FrameworkAdapter, n as ComponentRegistry, r as ComponentModule } from "./index.js";
 import "./index2.js";
 import { T as ClientInitializedEvent, g as IsomorphicConfiguration, l as EventPayload, r as ClientApi } from "./index3.js";
