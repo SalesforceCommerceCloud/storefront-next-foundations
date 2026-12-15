@@ -92,6 +92,7 @@ function StoreLocatorBadgeContent({ selection }: { selection?: SelectedStoreInfo
             variant="ghost"
             className={triggerClassName}
             onClick={() => openSelectedStoreLocator()}
+            data-store-selection-trigger="header"
             aria-haspopup="dialog"
             aria-expanded={isOpen}
             aria-label={entryAriaLabel ?? storeAriaLabel}
