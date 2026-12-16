@@ -1604,6 +1604,12 @@
                     "imageAlt": "A minimalist white pyramid on a neutral studio backdrop"
                 }
             }
+        },
+        "promotedBrand": {
+            "promoted": "Promoted",
+            "shelfLabel": "{{brand}} products",
+            "viewAll": "View all",
+            "loadingLabel": "Loading promoted brand"
         }
     },
     "footer": {
