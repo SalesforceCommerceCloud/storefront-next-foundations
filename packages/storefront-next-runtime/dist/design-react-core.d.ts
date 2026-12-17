@@ -6,7 +6,7 @@ import "./index2.js";
 import { T as ClientInitializedEvent, g as IsomorphicConfiguration, l as EventPayload, r as ClientApi } from "./index3.js";
 import { i as RegionDecoratorProps, n as ComponentDecoratorProps, t as useDesignContext } from "./DesignContext.js";
 import React$1, { JSX, PropsWithChildren } from "react";
-import * as react_jsx_runtime2 from "react/jsx-runtime";
+import * as react_jsx_runtime1 from "react/jsx-runtime";
 
 //#region src/design/react/core/PageDesignerProvider.d.ts
 
@@ -49,7 +49,7 @@ declare function PageDesignerPageMetadataProvider({
   children
 }: React.PropsWithChildren<{
   page: ShopperExperience.schemas['Page'];
-}>): react_jsx_runtime2.JSX.Element;
+}>): react_jsx_runtime1.JSX.Element;
 //#endregion
 //#region src/design/react/core/RegionContext.d.ts
 interface RegionContextType {
@@ -186,11 +186,15 @@ interface PreviewContextType {
   /** Whether the client is connected to the host. */
   isConnected: boolean;
   /**
-   * Emits a `ClientRouteChanged` event to the host with the current URL.
+   * Emits a `ClientRouteChanged` event to the host with the current URL and,
+   * when known, the site and locale the storefront is rendering.
    * A no-op outside a `PreviewProvider`. Mirrors `setClientPage` on
    * `DesignContext`, which fires `ClientPageChanged`.
    */
-  notifyClientRouteChanged: (url: string) => void;
+  notifyClientRouteChanged: (url: string, siteContext?: {
+    siteId?: string;
+    localeId?: string;
+  }) => void;
 }
 declare const usePreviewContext: () => PreviewContextType;
 //#endregion
