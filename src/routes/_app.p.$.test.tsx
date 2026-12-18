@@ -226,7 +226,7 @@ describe('Foundations product detail route', () => {
             page: Promise.resolve({ id: 'pdp', typeId: 'page', aspectTypeId: 'pdp', regions: [] }),
             pageKey: product.id,
             pageUrl: '/product/foundations-product',
-            productSchema: Promise.resolve(null),
+
             // @sfdc-extension-block-start SFDC_EXT_BNPL
             bnplMessage: Promise.resolve({ paymentCount: 4, amountPerPayment: 0 }),
             bnplLearnMore: Promise.resolve({
