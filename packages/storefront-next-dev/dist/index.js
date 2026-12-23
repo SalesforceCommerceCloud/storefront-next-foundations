@@ -1518,7 +1518,10 @@ function scanSourcePlugin(getPlugins) {
 		name: NAME,
 		setup(build) {
 			if (build.initialOptions.plugins?.find((candidate) => candidate.name === NAME) !== plugin) return;
-			build.onLoad({ filter: /\.tsx?$/ }, ({ path: file }) => {
+			build.onLoad({
+				filter: /\.tsx?$/,
+				namespace: "file"
+			}, ({ path: file }) => {
 				if (file.split(/[\\/]/).includes("node_modules")) return;
 				const selectors = (getPlugins() ?? []).map((candidate) => candidate.api?.selectScanSource).filter((select) => typeof select === "function");
 				if (selectors.length === 0) return;
