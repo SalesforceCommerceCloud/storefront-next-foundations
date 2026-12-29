@@ -15,6 +15,7 @@
  */
 /** @sfdc-extension-file SFDC_EXT_SHIPPING_DELIVERY */
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { mockAltSiteObject } from '@/test-utils/config';
 import { act, render, screen } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { ApiError, type ShopperProducts } from '@/scapi';
@@ -70,7 +71,11 @@ describe('Foundations product route loader fallback', () => {
     const context = {
         get: vi.fn((key) => {
             if (key === siteContext) {
-                return { currency: 'USD', site: { id: 'test-site' }, locale: { id: 'en-US' } };
+                return {
+                    currency: 'USD',
+                    site: { ...mockAltSiteObject, id: 'test-site' },
+                    locale: { id: 'en-US', preferredCurrency: 'USD' },
+                };
             }
             if (key === appConfigContext) {
                 return activeAppConfig;

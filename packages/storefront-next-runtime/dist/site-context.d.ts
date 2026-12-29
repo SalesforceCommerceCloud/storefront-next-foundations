@@ -1,7 +1,7 @@
 import { i as Url, r as Site$1, t as Locale$1 } from "./types2.js";
 import { PropsWithChildren } from "react";
 import * as react_jsx_runtime1 from "react/jsx-runtime";
-import * as react_router6 from "react-router";
+import * as react_router3 from "react-router";
 import { Cookie, CookieOptions, MiddlewareFunction, RouterContextProvider } from "react-router";
 import { RouteConfigEntry } from "@react-router/dev/routes";
 
@@ -160,6 +160,38 @@ declare function resolveSiteDetectionConfig(config?: DetectionConfig): Required<
 /** Effective locale detection options, using the middleware's shallow-merge contract. */
 declare function resolveLocaleDetectionConfig(config?: DetectionConfig): Required<DetectionConfig>;
 //#endregion
+//#region src/site-context/resolve-target-identity.d.ts
+/** Semantic URL, catalog and current-context inputs for pure destination identity selection. */
+type ResolveTargetIdentityInput = {
+  /** Application-relative pathname without a deployment basename. */
+  pathname: string;
+  /** Destination query string, optionally starting with `?`; a fragment is ignored. */
+  search: string;
+  urlConfig?: Url;
+  sites: Site[];
+  siteAliasMap?: Record<string, string>;
+  localeAliasMap?: Record<string, string>;
+  siteDetectionConfig?: DetectionConfig;
+  localeDetectionConfig?: DetectionConfig;
+  /** Resolved request identity used only when the destination supplies no valid override. */
+  current: {
+    site: Site;
+    locale: Pick<Locale, 'id'>;
+  };
+};
+/**
+ * Select destination identity in configured detection order, returning overrides only.
+ * Only pathname and allowlisted query identity participate; cookies/headers are represented by
+ * `current`. Path-prefix recognition is independent of the winning identity, so a valid source
+ * prefix remains recognized when query-first detection selects another site with different locales.
+ * Alias maps supplement catalog aliases. This pure helper does not validate redirect safety,
+ * remove deployment basenames, or build URLs.
+ */
+declare function resolveTargetIdentity(input: ResolveTargetIdentityInput): {
+  params: Record<string, string>;
+  hasExplicitPrefix: boolean;
+};
+//#endregion
 //#region src/site-context/build-url.d.ts
 /**
  * Resolves a prefix template by replacing parameter placeholders with values.
@@ -258,7 +290,7 @@ declare function buildUrl({
 }): string;
 //#endregion
 //#region src/site-context/middleware.d.ts
-declare const siteContext: react_router6.RouterContext<SiteContext | null>;
+declare const siteContext: react_router3.RouterContext<SiteContext | null>;
 /**
  * Resolved site context result from {@link resolveSiteContext}.
  */
@@ -306,16 +338,16 @@ declare function resolveSiteContext(request: Request, settings: SiteSettings): P
  * ```
  */
 declare function getSiteContextCookies(context: Readonly<RouterContextProvider>): {
-  siteCookie: react_router6.Cookie;
-  localeCookie: react_router6.Cookie;
-  currencyCookie: react_router6.Cookie;
+  siteCookie: react_router3.Cookie;
+  localeCookie: react_router3.Cookie;
+  currencyCookie: react_router3.Cookie;
 } | null;
 /**
  * Resolve detection defaults and create the cookie instances for a site context config.
  * Shared by the middleware and by consumers that call {@link resolveSiteContext} or
  * {@link serializeContextCookies} outside the middleware chain.
  */
-declare function createSiteSettings(config: SiteConfig, cookieOptions?: react_router6.CookieOptions | undefined): SiteSettings;
+declare function createSiteSettings(config: SiteConfig, cookieOptions?: react_router3.CookieOptions | undefined): SiteSettings;
 /**
  * Serialize the `Set-Cookie` headers the middleware would write for a resolved context:
  * only cookies whose caching is enabled, whose value differs from the request's cookie,
@@ -343,5 +375,5 @@ declare function createSiteContextMiddleware(config: SiteConfig): MiddlewareFunc
  */
 declare const requestToLocaleMap: WeakMap<Request<unknown, CfProperties<unknown>>, string>;
 //#endregion
-export { type DetectionConfig, type Locale, type PreviewOptions, type ResolvedSiteContext, type Site, type SiteConfig, type SiteContext, type SiteContextValue, SiteProvider, type SiteSettings, applyUrlConfig, buildUrl, createSiteContextMiddleware, createSiteSettings, extractPrefixParamValues, getSiteContextCookies, isExcludedRoute, requestToLocaleMap, resolveLocaleDetectionConfig, resolvePrefix, resolveSiteContext, resolveSiteDetectionConfig, serializeContextCookies, siteContext, stripPathPrefix, useSite };
+export { type DetectionConfig, type Locale, type PreviewOptions, type ResolveTargetIdentityInput, type ResolvedSiteContext, type Site, type SiteConfig, type SiteContext, type SiteContextValue, SiteProvider, type SiteSettings, applyUrlConfig, buildUrl, createSiteContextMiddleware, createSiteSettings, extractPrefixParamValues, getSiteContextCookies, isExcludedRoute, requestToLocaleMap, resolveLocaleDetectionConfig, resolvePrefix, resolveSiteContext, resolveSiteDetectionConfig, resolveTargetIdentity, serializeContextCookies, siteContext, stripPathPrefix, useSite };
 //# sourceMappingURL=site-context.d.ts.map
